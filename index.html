@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Back to the future of skyscraper design | IELTS Academic Reading</title>
+    <!-- Fonts: Playfair Display for headings, Source Sans Pro for readability (from q.html) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --b1-color: #e6b422;
+            --b2-color: #2c9c6e;
+            --c1-color: #d45c8c;
+            --c2-color: #9b59b6;
+            --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+        }
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: #f5f7fb;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.85rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        /* Reading section (left) - Giữ nguyên style từ b.html nhưng điều chỉnh font */
+        .reading-section {
+            width: 58%;
+            background: rgba(255, 255, 255, 0.96);
+            overflow-y: auto;
+            padding: 1.6rem 2rem;
+            border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+            box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08);
+            border-right: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        /* Quiz section (right) - style từ q.html */
+        .quiz-section {
+            width: 42%;
+            background: #f9fbfd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+            border-left: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        /* Typography inspired by q.html */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.3px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 0.5rem 0 1rem;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 0 0 1.4rem 0;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 0.5rem 0.8rem;
+            border-radius: 60px;
+            z-index: 20;
+        }
+        .dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 40px;
+            background: white;
+        }
+        .dot span {
+            width: 10px;
+            height: 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        /* Vocabulary highlight styles (giữ nguyên từ b.html) */
+        .v {
+            cursor: pointer;
+            position: relative;
+            display: inline-block;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 0 2px;
+            transition: background 0.1s;
+            font-size: inherit;
+        }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip {
+            position: fixed;
+            z-index: 10000;
+            background: #1e2f3c;
+            color: #f0f3f8;
+            border-radius: 20px;
+            padding: 12px 16px;
+            width: 300px;
+            max-width: 85vw;
+            font-size: 0.75rem;
+            line-height: 1.45;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+            font-family: 'Source Sans Pro', sans-serif;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.85rem; }
+        .dynamic-tooltip i { font-size: 0.65rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.7rem; }
+        p {
+            font-family: 'Source Sans Pro', serif;
+            font-size: 0.85rem;
+            line-height: 1.65;
+            margin-bottom: 1rem;
+            text-align: justify;
+            color: #2c3e44;
+        }
+        .section-letter {
+            font-weight: 800;
+            color: #2c5a6e;
+            background: #eef2fa;
+            padding: 0 6px;
+            border-radius: 8px;
+            margin-right: 6px;
+            font-family: 'Playfair Display', serif;
+        }
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0 1rem;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            font-size: 0.75rem;
+        }
+        .vocab-table th {
+            background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%);
+            color: white;
+            padding: 12px 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .vocab-table td {
+            padding: 10px 10px;
+            border-bottom: 1px solid #eef2f8;
+            transition: background 0.2s ease;
+        }
+        .vocab-table tr:hover td {
+            background: #f8fbfe;
+        }
+        .word-cell {
+            font-weight: 700;
+        }
+        .level-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+        /* Quiz Styles (từ q.html) */
+        .quiz-card {
+            background: #ffffff;
+            border-radius: 28px;
+            margin-bottom: 28px;
+            padding: 1.3rem 1.5rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eef2f8;
+            transition: all 0.2s;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.9rem;
+            color: #1f3e48;
+            border-left: 4px solid #2c9c6e;
+            padding-left: 12px;
+        }
+        .matching-question {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .matching-question .q-text {
+            flex: 1;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: #faf9fe;
+            padding: 8px 14px;
+            border-radius: 20px;
+            line-height: 1.45;
+            color: #1f3e48;
+        }
+        .matching-question select {
+            width: 110px;
+            padding: 8px 10px;
+            border-radius: 40px;
+            border: 1.5px solid #dce3ec;
+            background: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .summary-text {
+            font-size: 0.8rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            background: #fefef7;
+            padding: 12px 16px;
+            border-radius: 24px;
+            color: #1a2c3e;
+        }
+        .summary-input {
+            display: inline-block;
+            width: 125px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            border-radius: 60px;
+            border: 1.5px solid #dce3ec;
+            text-align: center;
+            background: white;
+            font-weight: 500;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .btn-submit {
+            background: #2c9c6e;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 18px;
+            box-shadow: 0 4px 10px rgba(44, 156, 110, 0.25);
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .btn-submit:hover {
+            background: #1e7a55;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(115deg, #1f3e48, #17323b);
+            border-radius: 50px;
+            padding: 12px 22px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .reset-quiz {
+            background: rgba(255, 255, 245, 0.2);
+            border: none;
+            color: white;
+            border-radius: 60px;
+            padding: 6px 16px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255, 255, 245, 0.35);
+        }
+        .explanation-box {
+            background: #eff3f9;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 0.7rem;
+            margin-top: 8px;
+            border-left: 4px solid #2c9c6e;
+            display: none;
+            line-height: 1.5;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 6px 12px;
+            margin-top: 8px;
+            font-size: 0.68rem;
+            color: #5e3a1c;
+        }
+        .quiz-header-brand {
+            background: #eef2f9;
+            border-radius: 40px;
+            padding: 8px 15px;
+            margin-bottom: 18px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+            width: 100%;
+        }
+        @media (max-width: 950px) {
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; }
+            body { overflow: auto; height: auto; }
+            .dashboard { height: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING SECTION (giữ nguyên nội dung bài đọc và bảng từ vựng từ b.html) -->
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-building"></i> Back to the future of skyscraper design</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> IELTS VĂN THẮNG - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2 (Proficient)</div>
+        </div>
+
+        <!-- READING PASSAGE with all highlights -->
+        <p><strong class="section-letter">A.</strong> The Recovery of Natural Environments in Architecture by Professor Alan Short is the <span class="v b2" data-word="culmination" data-level="b2">culmination</span> of 30 years of research and award-winning green building design by Short and colleagues in Architecture, Engineering, Applied Maths and Earth Sciences at the University of Cambridge. ‘The <span class="v b2" data-word="crisis" data-level="b2">crisis</span> in building design is already here,’ said Short. ‘Policy makers think you can solve energy and building problems with <span class="v b2" data-word="gadgets" data-level="b2">gadgets</span>. You can’t. As global temperatures continue to rise, we are going to continue to <span class="v b2" data-word="squander" data-level="b2">squander</span> more and more energy on keeping our buildings <span class="v b2" data-word="mechanically" data-level="b2">mechanically</span> cool until we have run out of <span class="v b2" data-word="capacity" data-level="b2">capacity</span>.’</p>
+        <p><strong class="section-letter">B.</strong> Short is calling for a <span class="v c1" data-word="sweeping" data-level="c1">sweeping</span> <span class="v b2" data-word="reinvention" data-level="b2">reinvention</span> of how skyscrapers and major public buildings are designed – to end the <span class="v b2" data-word="reliance" data-level="b2">reliance</span> on <span class="v b2" data-word="sealed" data-level="b2">sealed</span> buildings which exist <span class="v b2" data-word="solely" data-level="b2">solely</span> via the ‘life support’ system of vast air conditioning units. Instead, he shows it is <span class="v b2" data-word="entirely" data-level="b2">entirely</span> possible to <span class="v b2" data-word="accommodate" data-level="b2">accommodate</span> natural <span class="v b2" data-word="ventilation" data-level="b2">ventilation</span> and cooling in large buildings by looking into the past, before the <span class="v b2" data-word="widespread" data-level="b2">widespread</span> introduction of air conditioning systems, which were ‘<span class="v c1" data-word="relentlessly" data-level="c1">relentlessly</span> and <span class="v b2" data-word="aggressively" data-level="b2">aggressively</span> <span class="v b2" data-word="marketed" data-level="b2">marketed</span>’ by their <span class="v b2" data-word="inventors" data-level="b2">inventors</span>.</p>
+        <p><strong class="section-letter">C.</strong> Short points out that to make most <span class="v b2" data-word="contemporary" data-level="b2">contemporary</span> buildings <span class="v b2" data-word="habitable" data-level="b2">habitable</span>, they have to be <span class="v b2" data-word="sealed" data-level="b2">sealed</span> and <span class="v b2" data-word="air conditioned" data-level="b2">air conditioned</span>. The energy use and <span class="v b2" data-word="carbon emissions" data-level="b2">carbon emissions</span> this generates is <span class="v b2" data-word="spectacular" data-level="b2">spectacular</span> and largely unnecessary. Buildings in the West <span class="v b2" data-word="account for" data-level="b2">account for</span> 40-50% of electricity usage, <span class="v b2" data-word="generating" data-level="b2">generating</span> <span class="v b2" data-word="substantial" data-level="b2">substantial</span> carbon emissions, and the rest of the world is catching up at a <span class="v b2" data-word="frightening" data-level="b2">frightening</span> rate. Short regards glass, <span class="v b2" data-word="steel" data-level="b2">steel</span> and air-conditioned skyscrapers as symbols of <span class="v b2" data-word="status" data-level="b2">status</span>, rather than practical ways of meeting our requirements.</p>
+        <p><strong class="section-letter">D.</strong> Short’s book highlights a developing and <span class="v c1" data-word="sophisticated" data-level="c1">sophisticated</span> art and science of ventilating buildings through the 19th and earlier-20th centuries, including the design of <span class="v b2" data-word="ingeniously" data-level="b2">ingeniously</span> ventilated hospitals. Of particular interest were those built to the designs of John Shaw Billings, including the first Johns Hopkins Hospital in the US city of Baltimore (1873-1889). ‘We spent three years digitally modelling Billings’ final designs,’ says Short. ‘We put <span class="v c1" data-word="pathogens" data-level="c1">pathogens</span> in the airstreams, modelled for someone with <span class="v b2" data-word="tuberculosis" data-level="b2">tuberculosis</span> (TB) coughing in the <span class="v b2" data-word="wards" data-level="b2">wards</span> and we found the ventilation systems in the room would have kept other patients safe from harm.</p>
+        <p><strong class="section-letter">E.</strong> ‘We discovered that 19th-century hospital wards could generate up to 24 air changes an hour – that’s similar to the performance of a modern-day, computer-controlled operating theatre. We believe you could build wards based on these principles now. Single rooms are not <span class="v b2" data-word="appropriate" data-level="b2">appropriate</span> for all patients. <span class="v b2" data-word="Communal" data-level="b2">Communal</span> wards <span class="v b2" data-word="appropriate" data-level="b2">appropriate</span> for certain patients – older people with <span class="v c1" data-word="dementia" data-level="c1">dementia</span>, for example – would work just as well in today’s hospitals, at a fraction of the energy cost.’ Professor Short <span class="v b2" data-word="contends" data-level="b2">contends</span> the <span class="v c1" data-word="mindset" data-level="c1">mindset</span> and skill-sets behind these designs have been completely lost, <span class="v c1" data-word="lamenting" data-level="c1">lamenting</span> the disappearance of expertly designed theatres, opera houses, and other buildings where up to half the volume of the building was given over to ensuring everyone got fresh air.</p>
+        <p><strong class="section-letter">F.</strong> Much of the <span class="v c1" data-word="ingenuity" data-level="c1">ingenuity</span> present in 19th-century hospital and building design was driven by a <span class="v b2" data-word="panicked" data-level="b2">panicked</span> public <span class="v b2" data-word="clamouring" data-level="b2">clamouring</span> for buildings that could protect against what was thought to be the <span class="v c1" data-word="lethal" data-level="c1">lethal</span> threat of <span class="v c2" data-word="miasmas" data-level="c2">miasmas</span> – toxic air that spread disease. Miasmas were feared as the <span class="v c1" data-word="principal" data-level="c1">principal</span> agents of disease and <span class="v b2" data-word="epidemics" data-level="b2">epidemics</span> for centuries, and were used to explain the spread of infection from the Middle Ages right through to the <span class="v b2" data-word="cholera" data-level="b2">cholera</span> outbreaks in London and Paris during the 1850s. Foul air, rather than germs, was believed to be the main driver of ‘hospital fever’, leading to disease and frequent death. The prosperous steered clear of hospitals. While <span class="v c2" data-word="miasma theory" data-level="c2">miasma theory</span> has been long since <span class="v c1" data-word="disproved" data-level="c1">disproved</span>, Short has for the last 30 years advocated a return to some of the building design principles produced in its wake.</p>
+        <p><strong class="section-letter">G.</strong> Today, huge amounts of a building’s space and construction cost are given over to air conditioning. ‘But I have designed and built a series of buildings over the past three decades which have tried to reinvent some of these ideas and then measure what happens. To go forward into our new low-energy, low-carbon future, we would be well advised to look back at design before our high-energy, high-carbon present appeared. What is surprising is what a rich <span class="v c1" data-word="legacy" data-level="c1">legacy</span> we have <span class="v b2" data-word="abandoned" data-level="b2">abandoned</span>.’</p>
+        <p><strong class="section-letter">H.</strong> Successful examples of Short’s approach include the Queen’s Building at De Montfort University in Leicester. Containing as many as 2,000 staff and students, the entire building is naturally ventilated, passively cooled and naturally lit, including the two largest <span class="v b2" data-word="auditoria" data-level="b2">auditoria</span>, each seating more than 150 people. The award-winning building uses <span class="v b2" data-word="a fraction of" data-level="b2">a fraction of</span> the electricity of comparable buildings in the UK. Short contends that glass skyscrapers in London and around the world will become a <span class="v c1" data-word="liability" data-level="c1">liability</span> over the next 20 or 30 years if climate modelling predictions and energy price rises come to pass as expected.</p>
+        <p><strong class="section-letter">I.</strong> He is convinced that <span class="v b2" data-word="sufficiently" data-level="b2">sufficiently</span> cooled skyscrapers using the natural environment can be produced in almost any climate. He and his team have worked on <span class="v b2" data-word="hybrid" data-level="b2">hybrid</span> buildings in the <span class="v b2" data-word="harsh" data-level="b2">harsh</span> climates of Beijing and Chicago – built with natural ventilation <span class="v b2" data-word="assisted" data-level="b2">assisted</span> by back-up air conditioning – which, surprisingly perhaps, can be switched off more than half the time on milder days and during the spring and autumn. Short looks at how we might <span class="v b2" data-word="reimagine" data-level="b2">reimagine</span> the cities, offices and homes of the future. Maybe it’s time we changed our outlook.</p>
+
+        <!-- Vocab Table (giữ nguyên từ b.html) -->
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION (thay thế bằng nội dung quiz từ q.html) -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>IELTS VĂN THẮNG - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ======================= VOCABULARY DATABASE (giữ nguyên từ b.html) =======================
+    const vocabulary = [
+        { w: "culmination", lvl: "b2", en: "the highest point or final stage", vn: "Đỉnh cao, kết quả", syn: "climax, peak, apex", ipa: "/ˌkʌl.mɪˈneɪ.ʃən/" },
+        { w: "crisis", lvl: "b2", en: "time of intense difficulty or danger", vn: "Khủng hoảng", syn: "emergency, catastrophe", ipa: "/ˈkraɪ.sɪs/" },
+        { w: "gadgets", lvl: "b2", en: "small mechanical or electronic devices", vn: "Thiết bị, đồ dùng", syn: "devices, tools, gizmos", ipa: "/ˈɡædʒ.ɪts/" },
+        { w: "squander", lvl: "b2", en: "waste in a reckless manner", vn: "Lãng phí", syn: "waste, fritter", ipa: "/ˈskwɒn.dər/" },
+        { w: "mechanically", lvl: "b2", en: "by means of machinery", vn: "Bằng cơ khí", syn: "automatically, by machine", ipa: "/məˈkæn.ɪ.kə.li/" },
+        { w: "capacity", lvl: "b2", en: "maximum amount something can contain", vn: "Năng lực, khả năng", syn: "capability, volume", ipa: "/kəˈpæs.ə.ti/" },
+        { w: "sweeping", lvl: "c1", en: "extensive and thorough", vn: "Toàn diện, triệt để", syn: "comprehensive, radical", ipa: "/ˈswiː.pɪŋ/" },
+        { w: "reinvention", lvl: "b2", en: "changing something radically", vn: "Tái tạo, cách tân", syn: "overhaul, transformation", ipa: "/ˌriː.ɪnˈven.ʃən/" },
+        { w: "reliance", lvl: "b2", en: "dependence on something", vn: "Sự phụ thuộc", syn: "dependence, trust", ipa: "/rɪˈlaɪ.əns/" },
+        { w: "sealed", lvl: "b2", en: "closed tightly", vn: "Bịt kín", syn: "closed, shut", ipa: "/siːld/" },
+        { w: "solely", lvl: "b2", en: "only, exclusively", vn: "Chỉ, duy nhất", syn: "exclusively, entirely", ipa: "/ˈsəʊl.li/" },
+        { w: "entirely", lvl: "b2", en: "completely", vn: "Hoàn toàn", syn: "wholly, totally", ipa: "/ɪnˈtaɪə.li/" },
+        { w: "accommodate", lvl: "b2", en: "provide space or fit in", vn: "Cung cấp chỗ, thích ứng", syn: "house, adapt", ipa: "/əˈkɒm.ə.deɪt/" },
+        { w: "ventilation", lvl: "b2", en: "provision of fresh air", vn: "Sự thông gió", syn: "airflow, aeration", ipa: "/ˌven.tɪˈleɪ.ʃən/" },
+        { w: "widespread", lvl: "b2", en: "found over a large area", vn: "Phổ biến rộng rãi", syn: "extensive, universal", ipa: "/ˌwaɪdˈspred/" },
+        { w: "relentlessly", lvl: "c1", en: "in an unceasing, harsh manner", vn: "Không ngừng, kiên quyết", syn: "persistently, unyieldingly", ipa: "/rɪˈlent.ləs.li/" },
+        { w: "aggressively", lvl: "b2", en: "in a forceful manner", vn: "Mạnh mẽ, hung hăng", syn: "assertively, vigorously", ipa: "/əˈɡres.ɪv.li/" },
+        { w: "marketed", lvl: "b2", en: "promoted or sold", vn: "Được tiếp thị", syn: "advertised, sold", ipa: "/ˈmɑː.kɪ.tɪd/" },
+        { w: "inventors", lvl: "b2", en: "people who create new devices", vn: "Nhà phát minh", syn: "creators, designers", ipa: "/ɪnˈven.təz/" },
+        { w: "contemporary", lvl: "b2", en: "modern, current", vn: "Đương đại", syn: "modern, present-day", ipa: "/kənˈtem.pər.ər.i/" },
+        { w: "habitable", lvl: "b2", en: "suitable to live in", vn: "Có thể ở được", syn: "livable, inhabitable", ipa: "/ˈhæb.ɪ.tə.bəl/" },
+        { w: "air conditioned", lvl: "b2", en: "equipped with air conditioning", vn: "Có điều hòa", syn: "climate-controlled", ipa: "phrase" },
+        { w: "carbon emissions", lvl: "b2", en: "release of carbon dioxide", vn: "Khí thải carbon", syn: "CO₂ output, greenhouse gases", ipa: "phrase" },
+        { w: "spectacular", lvl: "b2", en: "very impressive, dramatic", vn: "Ngoạn mục", syn: "striking, breathtaking", ipa: "/spekˈtæk.jə.lər/" },
+        { w: "account for", lvl: "b2", en: "constitute, explain", vn: "Chiếm, giải thích", syn: "represent, comprise", ipa: "phrase" },
+        { w: "generating", lvl: "b2", en: "producing", vn: "Tạo ra", syn: "producing, creating", ipa: "/ˈdʒen.ə.reɪ.tɪŋ/" },
+        { w: "substantial", lvl: "b2", en: "large in amount", vn: "Đáng kể", syn: "considerable, significant", ipa: "/səbˈstæn.ʃəl/" },
+        { w: "frightening", lvl: "b2", en: "causing fear", vn: "Đáng sợ", syn: "scary, alarming", ipa: "/ˈfraɪ.tən.ɪŋ/" },
+        { w: "steel", lvl: "b2", en: "strong metal alloy", vn: "Thép", syn: "metal, alloy", ipa: "/stiːl/" },
+        { w: "status", lvl: "b2", en: "social or professional position", vn: "Địa vị", syn: "prestige, standing", ipa: "/ˈsteɪ.təs/" },
+        { w: "sophisticated", lvl: "c1", en: "complex, advanced", vn: "Tinh vi, phức tạp", syn: "refined, intricate", ipa: "/səˈfɪs.tɪ.keɪ.tɪd/" },
+        { w: "ingeniously", lvl: "b2", en: "in a clever, inventive way", vn: "Một cách khéo léo", syn: "cleverly, creatively", ipa: "/ɪnˈdʒiː.ni.əs.li/" },
+        { w: "pathogens", lvl: "c1", en: "disease-causing microorganisms", vn: "Mầm bệnh", syn: "germs, microbes", ipa: "/ˈpæθ.ə.dʒənz/" },
+        { w: "tuberculosis", lvl: "b2", en: "infectious bacterial disease", vn: "Bệnh lao", syn: "TB, consumption", ipa: "/tjuːˌbɜː.kjəˈləʊ.sɪs/" },
+        { w: "wards", lvl: "b2", en: "rooms in a hospital", vn: "Khu, phòng bệnh", syn: "units, departments", ipa: "/wɔːdz/" },
+        { w: "appropriate", lvl: "b2", en: "suitable, proper", vn: "Phù hợp", syn: "fitting, apt", ipa: "/əˈprəʊ.pri.ət/" },
+        { w: "communal", lvl: "b2", en: "shared by a group", vn: "Chung, tập thể", syn: "shared, collective", ipa: "/ˈkɒm.jə.nəl/" },
+        { w: "dementia", lvl: "c1", en: "chronic brain disorder", vn: "Suy giảm trí nhớ", syn: "cognitive decline", ipa: "/dɪˈmen.ʃə/" },
+        { w: "contends", lvl: "b2", en: "argues or asserts", vn: "Khẳng định, tranh luận", syn: "maintains, claims", ipa: "/kənˈtendz/" },
+        { w: "mindset", lvl: "c1", en: "established set of attitudes", vn: "Tư duy", syn: "mentality, outlook", ipa: "/ˈmaɪnd.set/" },
+        { w: "lamenting", lvl: "c1", en: "expressing sorrow", vn: "Than thở", syn: "mourning, regretting", ipa: "/ləˈmen.tɪŋ/" },
+        { w: "ingenuity", lvl: "c1", en: "cleverness, inventiveness", vn: "Sự khéo léo", syn: "creativity, resourcefulness", ipa: "/ˌɪn.dʒəˈnjuː.ə.ti/" },
+        { w: "panicked", lvl: "b2", en: "suddenly frightened", vn: "Hoảng loạn", syn: "alarmed, terrified", ipa: "/ˈpæn.ɪkt/" },
+        { w: "clamouring", lvl: "b2", en: "demanding loudly", vn: "La hét đòi hỏi", syn: "shouting, protesting", ipa: "/ˈklæm.ər.ɪŋ/" },
+        { w: "lethal", lvl: "c1", en: "sufficient to cause death", vn: "Gây chết người", syn: "deadly, fatal", ipa: "/ˈliː.θəl/" },
+        { w: "miasmas", lvl: "c2", en: "unhealthy vapours", vn: "Khí độc", syn: "fumes, pollution", ipa: "/miˈæz.məz/" },
+        { w: "principal", lvl: "c1", en: "main, most important", vn: "Chính, chủ yếu", syn: "primary, chief", ipa: "/ˈprɪn.sə.pəl/" },
+        { w: "epidemics", lvl: "b2", en: "widespread outbreaks", vn: "Dịch bệnh", syn: "plagues, pandemics", ipa: "/ˌep.ɪˈdem.ɪks/" },
+        { w: "cholera", lvl: "b2", en: "infectious disease", vn: "Bệnh tả", syn: "Asiatic cholera", ipa: "/ˈkɒl.ər.ə/" },
+        { w: "miasma theory", lvl: "c2", en: "obsolete medical theory", vn: "Thuyết khí độc", syn: "bad air theory", ipa: "phrase" },
+        { w: "disproved", lvl: "c1", en: "proved false", vn: "Bác bỏ", syn: "refuted, debunked", ipa: "/dɪsˈpruːvd/" },
+        { w: "legacy", lvl: "c1", en: "something handed down", vn: "Di sản", syn: "heritage, inheritance", ipa: "/ˈleɡ.ə.si/" },
+        { w: "abandoned", lvl: "b2", en: "left behind, deserted", vn: "Bị bỏ rơi", syn: "deserted, forsaken", ipa: "/əˈbæn.dənd/" },
+        { w: "auditoria", lvl: "b2", en: "large halls for audience", vn: "Khán phòng", syn: "auditoriums, halls", ipa: "/ˌɔː.dɪˈtɔː.ri.ə/" },
+        { w: "a fraction of", lvl: "b2", en: "a small part", vn: "Một phần nhỏ", syn: "a small portion, a bit", ipa: "phrase" },
+        { w: "liability", lvl: "c1", en: "something that causes problems", vn: "Gánh nặng", syn: "drawback, disadvantage", ipa: "/ˌlaɪ.əˈbɪl.ə.ti/" },
+        { w: "sufficiently", lvl: "b2", en: "enough, adequately", vn: "Đủ, một cách đầy đủ", syn: "adequately, enough", ipa: "/səˈfɪʃ.ənt.li/" },
+        { w: "hybrid", lvl: "b2", en: "mixed from different sources", vn: "Lai, kết hợp", syn: "composite, crossbreed", ipa: "/ˈhaɪ.brɪd/" },
+        { w: "harsh", lvl: "b2", en: "severe, cruel", vn: "Khắc nghiệt", syn: "hard, brutal", ipa: "/hɑːʃ/" },
+        { w: "assisted", lvl: "b2", en: "helped", vn: "Được hỗ trợ", syn: "aided, supported", ipa: "/əˈsɪs.tɪd/" },
+        { w: "reimagine", lvl: "b2", en: "envision anew", vn: "Tưởng tượng lại", syn: "rethink, reconceptualize", ipa: "/ˌriː.ɪˈmædʒ.ɪn/" }
+    ];
+
+    // Build vocab table
+    const tbody = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const levelBadge = `<span class="level-badge" style="background:var(--${item.lvl}-color); color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbody.innerHTML += `<tr><td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${levelBadge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // Tooltip system (giữ nguyên từ b.html)
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) {
+            return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 ${entry.en}<br>🇻🇳 ${entry.vn}<br><div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        } else {
+            return `<b>🔍 ${wordKey}</b><br>Meaning: (not found)`;
+        }
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 10;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget;
+        const word = target.getAttribute('data-word');
+        if (!word) return;
+        const html = getTooltipContent(word);
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(html, target);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-GB';
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+    });
+
+    // ======================= QUIZ LOGIC (từ q.html) =======================
+    // Correct answers
+    const correctMap = {
+        q14: "F",   // why some people avoided hospitals in the 19th century
+        q15: "C",   // popularity of tall buildings linked to prestige
+        q16: "E",   // comparison between air circulation in 19th-century building and modern standards
+        q17: "D",   // how Short tested circulation of air in a 19th-century building
+        q18: "B"    // advertising led to large increase in use of air conditioning
+    };
+    const correctSummary = {
+        q19: "design",
+        q20: "pathogens",
+        q21: "tuberculosis",
+        q22: "wards",
+        q23: "communal",
+        q24: "public",
+        q25: "miasmas",
+        q26: "cholera"
+    };
+
+    let user = {
+        q14: "", q15: "", q16: "", q17: "", q18: "",
+        q19: "", q20: "", q21: "", q22: "", q23: "", q24: "", q25: "", q26: ""
+    };
+    let submitted = false;
+
+    function getExplanation(qNum, correctAns) {
+        const explanations = {
+            14: "Section F: 'The prosperous steered clear of hospitals.' Also describes fear of miasmas, leading wealthy people to avoid hospitals.",
+            15: "Section C: 'Short regards glass, steel and air-conditioned skyscrapers as symbols of status' → prestige.",
+            16: "Section E: '19th-century hospital wards could generate up to 24 air changes an hour – similar to a modern operating theatre.'",
+            17: "Section D: 'We spent three years digitally modelling Billings’ final designs... put pathogens in the airstreams, modelled for someone with tuberculosis coughing.'",
+            18: "Section B: Air conditioning systems were 'relentlessly and aggressively marketed' by inventors → advertising led to increased use.",
+            19: "Paragraph D: 'the design of ingeniously ventilated hospitals' → architectural design.",
+            20: "Paragraph D: 'We put pathogens in the airstreams' → pathogens.",
+            21: "Paragraph D: 'modelled for someone with tuberculosis (TB) coughing' → tuberculosis.",
+            22: "Paragraph E: '19th-century hospital wards' → wards.",
+            23: "Paragraph E: 'Communal wards appropriate for certain patients... at a fraction of the energy cost' → communal.",
+            24: "Paragraph F: 'panicked public clamouring for buildings that could protect against...' → public.",
+            25: "Paragraph F: 'lethal threat of miasmas – toxic air' → miasmas.",
+            26: "Paragraph F: 'cholera outbreaks in London and Paris during the 1850s' → cholera."
+        };
+        return explanations[qNum] || "Refer to the relevant section of the passage.";
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        const sectionsList = ['A','B','C','D','E','F','G','H','I'];
+        
+        // Matching questions 14-18
+        let matchingHtml = `<div class="quiz-card">
+            <div class="section-title">📌 Questions 14–18</div>
+            <div style="background:#eef2fc; padding:12px; border-radius:24px; margin-bottom:18px; font-size:0.75rem;">
+                Reading Passage has nine sections, <strong>A–I</strong>. Which section contains the following information?<br>
+                Write the correct letter, <strong>A–I</strong>, in boxes 14-18.
+            </div>`;
+        const qTexts = {
+            14: "why some people avoided hospitals in the 19th century",
+            15: "a suggestion that the popularity of tall buildings is linked to prestige",
+            16: "a comparison between the circulation of air in a 19th-century building and modern standards",
+            17: "how Short tested the circulation of air in a 19th-century building",
+            18: "an implication that advertising led to the large increase in the use of air conditioning"
+        };
+        for (let i = 14; i <= 18; i++) {
+            const qKey = `q${i}`;
+            const selectedVal = user[qKey] || "";
+            matchingHtml += `
+                <div class="matching-question">
+                    <div class="q-text"><strong>${i}.</strong> ${qTexts[i]}</div>
+                    <select data-q="${qKey}" ${submitted ? 'disabled' : ''}>
+                        <option value="">— Select letter —</option>
+                        ${sectionsList.map(s => `<option value="${s}" ${selectedVal === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            `;
+        }
+        matchingHtml += `</div>`;
+        
+        // Summary questions 19-26
+        let summaryHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 19–26</div>
+            <div style="background:#eef2fc; padding:12px; border-radius:24px; margin-bottom:18px; font-size:0.75rem;">
+                Complete the summary below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+                Write your answers in boxes 19-26.
+            </div>
+            <div style="font-weight:700; margin-bottom:12px; font-size:0.85rem;">Ventilation in 19th-century hospital wards</div>
+            <div class="summary-text">
+                Professor Alan Short examined the work of John Shaw Billings, who influenced the architectural 
+                <span class="summary-input"><input type="text" id="inp-19" placeholder="19" ${submitted ? 'disabled' : ''} value="${user.q19}"></span> 
+                of hospitals to ensure they had good ventilation. He calculated that 
+                <span class="summary-input"><input type="text" id="inp-20" placeholder="20" ${submitted ? 'disabled' : ''} value="${user.q20}"></span> 
+                in the air coming from patients suffering from 
+                <span class="summary-input"><input type="text" id="inp-21" placeholder="21" ${submitted ? 'disabled' : ''} value="${user.q21}"></span> 
+                would not have harmed other patients. He also found that the air in 
+                <span class="summary-input"><input type="text" id="inp-22" placeholder="22" ${submitted ? 'disabled' : ''} value="${user.q22}"></span> 
+                in hospitals could change as often as in a modern operating theatre. He suggests that energy use could be reduced by locating more patients in 
+                <span class="summary-input"><input type="text" id="inp-23" placeholder="23" ${submitted ? 'disabled' : ''} value="${user.q23}"></span> 
+                areas.<br><br>
+                A major reason for improving ventilation in 19th-century hospitals was the demand from the 
+                <span class="summary-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span> 
+                for protection against bad air, known as 
+                <span class="summary-input"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span>. 
+                These were blamed for the spread of disease for hundreds of years, including epidemics of 
+                <span class="summary-input"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span> 
+                in London and Paris in the middle of the 19th century.
+            </div>
+            <div id="exp-summary" class="explanation-box"></div>
+        </div>`;
+        
+        const finalHtml = matchingHtml + summaryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        container.innerHTML = finalHtml;
+        
+        if (!submitted) {
+            // attach dropdown listeners
+            for (let i = 14; i <= 18; i++) {
+                const sel = document.querySelector(`select[data-q="q${i}"]`);
+                if (sel) {
+                    sel.addEventListener('change', (e) => {
+                        user[`q${i}`] = e.target.value;
+                    });
+                }
+            }
+            // attach input listeners for summary
+            for (let i = 19; i <= 26; i++) {
+                const inp = document.getElementById(`inp-${i}`);
+                if (inp) {
+                    inp.addEventListener('input', (e) => {
+                        user[`q${i}`] = e.target.value.trim().toLowerCase();
+                    });
+                }
+            }
+            const submitBtn = document.getElementById('submitBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz(true);
+        }
+    }
+    
+    function evaluateQuiz(skipDisable = false) {
+        if (!skipDisable) submitted = true;
+        let totalScore = 0;
+        
+        // Evaluate Q14-18
+        for (let i = 14; i <= 18; i++) {
+            const userAns = user[`q${i}`];
+            const correct = correctMap[`q${i}`];
+            const isCorrect = (userAns === correct);
+            if (isCorrect) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userAns || '(not selected)'} | Correct: ${correct}<br><br><strong>📖 Explanation:</strong> ${getExplanation(i, correct)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        
+        // Evaluate summary (19-26)
+        let summaryCorrect = 0;
+        let summaryDetails = "";
+        for (let i = 19; i <= 26; i++) {
+            const userAns = user[`q${i}`] || "";
+            const correct = correctSummary[`q${i}`];
+            const isCorrect = (userAns === correct);
+            if (isCorrect) summaryCorrect++;
+            summaryDetails += `<p><strong>${i}.</strong> Your: "${userAns || 'blank'}" → ${isCorrect ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}</p>`;
+            if (i === 19 && !isCorrect) summaryDetails += `<div class="word-detail">💡 Hint: "design" – section D talks about architectural design of hospitals.</div>`;
+            if (i === 20 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "pathogens" – section D: put pathogens in airstreams.</div>`;
+            if (i === 21 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "tuberculosis" – TB explicitly mentioned.</div>`;
+            if (i === 22 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "wards" – section E: hospital wards.</div>`;
+            if (i === 23 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "communal" – section E: communal wards.</div>`;
+            if (i === 24 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "public" – section F: panicked public.</div>`;
+            if (i === 25 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "miasmas" – section F: lethal threat of miasmas.</div>`;
+            if (i === 26 && !isCorrect) summaryDetails += `<div class="word-detail">💡 "cholera" – section F: cholera outbreaks.</div>`;
+        }
+        totalScore += summaryCorrect;
+        const sumExp = document.getElementById('exp-summary');
+        if (sumExp) {
+            sumExp.innerHTML = `<strong>📋 Summary results (19-26) — ${summaryCorrect} / 8 correct</strong>${summaryDetails}`;
+            sumExp.classList.add('show');
+        }
+        
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        
+        if (!skipDisable) {
+            document.querySelectorAll('select, input, button').forEach(el => {
+                if (el.id !== 'resetQuizBtn') el.disabled = true;
+            });
+            const sb = document.getElementById('submitBtn');
+            if (sb) sb.disabled = true;
+        }
+    }
+    
+    function resetAll() {
+        user = {
+            q14: "", q15: "", q16: "", q17: "", q18: "",
+            q19: "", q20: "", q21: "", q22: "", q23: "", q24: "", q25: "", q26: ""
+        };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
